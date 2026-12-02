@@ -1,5 +1,5 @@
 diff --git a/fiftyone/constants.py b/fiftyone/constants.py
-index 8f3e8b6a06..ca5ed9f4c9 100644
+index b1a5223633..941363027f 100644
 --- a/fiftyone/constants.py
 +++ b/fiftyone/constants.py
 @@ -8,6 +8,7 @@ Package-wide constants.
@@ -20,39 +20,41 @@ index 8f3e8b6a06..ca5ed9f4c9 100644
 -except ImportError:
 -    # development installation
 -    FIFTYONE_DB_BIN_DIR = os.path.join(FIFTYONE_CONFIG_DIR, "bin")
-+FIFTYONE_DB_BIN_DIR = os.path.normpath(os.path.join(which("mongod"), '..'))
++FIFTYONE_DB_BIN_DIR = os.path.normpath(os.path.join(which("mongod"), ".."))
  
  DEFAULT_DB_DIR = os.path.join(FIFTYONE_CONFIG_DIR, "var", "lib", "mongo")
  MIGRATIONS_PATH = os.path.join(FIFTYONE_CONFIG_DIR, "migrations")
 diff --git a/setup.py b/setup.py
-index 4454ace965..41e7c10cd2 100644
+index 69bfbac0d9..c9a42c7205 100644
 --- a/setup.py
 +++ b/setup.py
-@@ -46,8 +46,8 @@ INSTALL_REQUIRES = [
-     # https://plotly.com/python/static-image-export/
-     "kaleido!=0.2.1.post1",
-     "matplotlib",
--    "mongoengine~=0.29.1",
--    "motor~=3.6.0",
-+    "mongoengine",
-+    "motor",
-     "numpy",
-     "packaging",
-     "pandas",
-@@ -55,7 +55,7 @@ INSTALL_REQUIRES = [
-     "plotly>=4.14",
-     "pprintpp",
-     "psutil",
--    "pymongo~=4.9.2",
-+    "pymongo",
-     "pytz",
-     "PyYAML",
-     "regex",
-@@ -75,7 +75,6 @@ INSTALL_REQUIRES = [
-     "pydash",
-     # internal packages
-     "fiftyone-brain>=0.20.1,<0.21",
--    "fiftyone-db>=0.4,<2.0",
-     "voxel51-eta>=0.14.0,<0.15",
- ]
- 
+@@ -65,14 +65,14 @@ setup(
+         "hypercorn>=0.13.2,<0.19",
+         "Jinja2>=3,<4",
+         "jsonpatch>=1,<2",
+-        "mongoengine~=0.29.1",  # Keep small bounds on mongo-related libraries
+-        "motor~=3.6.0",  # Keep small bounds on mongo-related libraries
++        "mongoengine",
++        "motor",
+         "Pillow>=12.2",
+         "plotly>=6.1.1,<7",
+         "pprintpp>=0.1,<0.5",
+         "psutil>=5,<8",
+         "pydash>=6,<9",
+-        "pymongo~=4.9.2",  # Keep small bounds on mongo-related libraries
++        "pymongo",
+         "pytz",  # Doesn't follow semver, keep unconstrained
+         "PyYAML>=4,<7",
+         "regex",  # Doesn't follow semver, keep unconstrained
+@@ -100,9 +100,8 @@ setup(
+         "scikit-image<1",
+         "scipy<2",
+         # internal packages
+-        "fiftyone-brain>=0.25.0,<0.26",
+-        "fiftyone-db>=0.4,<2.0",
+-        "voxel51-eta>=0.17,<0.18",
++        "fiftyone-brain",
++        "voxel51-eta",
+     ],
+     include_package_data=True,
+     classifiers=[

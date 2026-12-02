@@ -1,6 +1,6 @@
 {% set name = "fiftyone" %}
 {% set version = "1.22.1" %}
-{% set python_min = "3.9" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -27,34 +27,34 @@ requirements:
     - setuptools
     - wheel
     - pip
-    - fiftyone-brain >=0.19.0,<0.20
+    - fiftyone-brain >=0.25.0,<1
   run:
     - python >={{ python_min }}
     - aiofiles
     - argcomplete
     - beautifulsoup4
     - boto3
-    - cachetools
-    - dacite >=1.6.0,<1.8.0
+    - cachetools >=5,<8
+    - dacite >=1.6.0,<2
     - deprecated
     - ftfy
     - humanize
     - hypercorn >=0.13.2
     - importlib-metadata
-    - jinja2 >=3
-    - python-kaleido !=0.2.1.post1
+    - jinja2 >=3,<4
+#    - python-kaleido !=0.2.1.post1
     - matplotlib-base
-    - mongoengine # ==0.24.2
+    - mongoengine >=0.29.1
     - motor
     - numpy
     - packaging
     - pandas
-    - pillow >=6.2
-    - plotly >=4.14
+    - pillow >=12.2
+    - plotly >=6.1.1,<7
     - pprintpp
     - psutil
     - pydash
-    - pymongo >=3.12,<4.9
+    - pymongo >=4.9.1,<4.10
     - pytz
     - pyyaml
     - regex
@@ -66,15 +66,20 @@ requirements:
     - setuptools
     - sseclient-py >=1.7.2,<2
     - sse-starlette >=0.10.3,<1
-    - starlette >=0.24.0
-    - strawberry-graphql
+    - starlette >=1.3.1,<1.4
+    - strawberry-graphql >=0.315.7,<0.317
+    - graphql-core >=3.2,<3.3
     - tabulate
     - xmltodict
     - universal-analytics-python3 >=1.0.1,<2
-    - fiftyone-brain >=0.20.1,<0.21
-    - mongodb >=4.4 # https://docs.voxel51.com/user_guide/config.html#using-a-different-mongodb-version
-    - voxel51-eta >=0.14.0,<0.15
+    - fiftyone-brain >=0.25.0,<1
+    - mongodb >=6.0 # https://docs.voxel51.com/user_guide/config.html#using-a-different-mongodb-version
+    - voxel51-eta >=0.17.0
     - opencv
+    - tqdm
+    - async-lru
+    - jsonpatch
+    - pypcd4
 
 test:
   imports:
